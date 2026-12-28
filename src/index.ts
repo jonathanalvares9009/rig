@@ -15,11 +15,15 @@ program
   .option("-m, --model <name>", "Ollama model to use", "qwen3.5:9b")
   .option("-c, --ctx <tokens>", "Context window size (num_ctx)", "8192")
   .option("--no-think", "Disable model thinking mode")
+  .option("--max-turns <number>", "Maximum number of turns in the conversation", "20")
+  .option("--disable-tools", "Disable tool usage", false)
   .action(async (options) => {
     await startRepl({
       model: options.model,
       numCtx: Number(options.ctx),
       think: options.think,
+      maxTurns: Number(options.maxTurns),
+      disableTools: options.disableTools,
     });
   });
 

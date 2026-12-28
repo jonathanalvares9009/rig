@@ -8,9 +8,11 @@ export interface ReplOptions {
   model: string;
   numCtx: number;
   think: boolean;
+  maxTurns: number;
+  disableTools: boolean;
 }
 
-export async function startRepl({ model, numCtx, think }: ReplOptions) {
+export async function startRepl({ model, numCtx, think, maxTurns, disableTools }: ReplOptions) {
   const rl = readline.createInterface({
     input: process.stdin,
     output: process.stdout,
@@ -25,7 +27,7 @@ export async function startRepl({ model, numCtx, think }: ReplOptions) {
   ];
 
   console.log(
-    `\nrig ready — model: ${model} | num_ctx: ${numCtx} | think: ${think}`,
+    `\nrig ready — model: ${model} | num_ctx: ${numCtx} | think: ${think} | max_turns: ${maxTurns} | disable_tools: ${disableTools}`,
   );
   console.log("Type 'exit' or press Ctrl+C to quit.\n");
 
@@ -45,7 +47,7 @@ export async function startRepl({ model, numCtx, think }: ReplOptions) {
     messages.push({ role: "user", content: trimmed });
 
     try {
-      await executeAgentTurn(messages, model, numCtx, think);
+      await executeAgentTurn(messages, model, numCtx, think, maxTurns, disableTools);
     } catch (err: any) {
       console.error(`\n[error] ${err?.message ?? err}\n`);
       // Remove the failed user message so the next turn stays clean

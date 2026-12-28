@@ -1,14 +1,16 @@
-import { executeTool, toolDefinitions } from "./tools";
-const MAX_TURNS = 20;
 import ollama, { Message } from "ollama";
+
+import { executeTool, toolDefinitions } from "./tools";
 
 export async function executeAgentTurn(
   messages: Message[],
   model: string,
   numCtx: number,
   think: boolean,
+  maxTurns: number,
+  disableTools: boolean,
 ) {
-  for (let turn = 0; turn < MAX_TURNS; turn++) {
+  for (let turn = 0; turn < maxTurns; turn++) {
     const stream = await ollama.chat({
       model,
       messages,
@@ -51,7 +53,7 @@ export async function executeAgentTurn(
       }
 
       if (chunk.message.tool_calls) {
-        needsToolCalls = true;
+        needsToolCalls = !disableTools;
         toolCalls.push(...chunk.message.tool_calls);
       }
     }
