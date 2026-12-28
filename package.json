@@ -1,0 +1,13 @@
+{
+  "name": "rig",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "tether": "./dist/index.js"
+  },
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js"
+  }
+}
