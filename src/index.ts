@@ -1,4 +1,5 @@
 import { Command } from "commander";
+
 import { startRepl } from "./repl.js";
 
 const program = new Command();
