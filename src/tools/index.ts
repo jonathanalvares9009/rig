@@ -1,5 +1,5 @@
-import readFileToolCall from "./readFile";
-import runShellToolCall from "./runShell";
+import readFileToolCall from "./readFile.js";
+import runShellToolCall from "./runShell.js";
 
 const allTools = [readFileToolCall, runShellToolCall];
 

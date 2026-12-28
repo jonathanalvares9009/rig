@@ -1,6 +1,6 @@
 import ollama, { Message } from "ollama";
 
-import { executeTool, toolDefinitions } from "./tools";
+import { executeTool, toolDefinitions } from "./tools/index.js";
 
 export async function executeAgentTurn(
   messages: Message[],

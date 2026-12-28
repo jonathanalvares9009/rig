@@ -2,7 +2,7 @@ import * as readline from "node:readline/promises";
 
 import { Message } from "ollama";
 
-import { executeAgentTurn } from "./agent";
+import { executeAgentTurn } from "./agent.js";
 
 export interface ReplOptions {
   model: string;
